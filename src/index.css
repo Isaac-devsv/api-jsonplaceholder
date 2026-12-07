@@ -1,9 +1,9 @@
-/* Colores principales de la app (3 colores + grises) */
+/* Colores de la app basados en el logo Post.Io (azul) */
 :root {
-  --primary: #4f46e5;
-  --primary-dark: #3730a3;
-  --accent: #f59e0b;
-  --bg: #f4f5fb;
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --accent: #3b82f6;
+  --bg: #f3f6fb;
   --text: #1f2937;
   --border: #e5e7eb;
 }
@@ -58,7 +58,7 @@ main.app-container {
 }
 
 .app-nav {
-  background-color: #111827;
+  background-color: #0f172a;
   padding: 0.9rem 0;
   margin-bottom: 2rem;
   position: sticky;
@@ -150,7 +150,7 @@ main.app-container {
 /* ---------- Inicio ---------- */
 
 .hero {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  background: linear-gradient(135deg, var(--primary-dark), #0f172a);
   color: #fff;
   border-radius: 16px;
   padding: 3rem 2rem;
@@ -170,6 +170,10 @@ main.app-container {
 .hero h1 {
   font-weight: 800;
   margin-bottom: 0.75rem;
+}
+
+.hero h1 span {
+  color: #60a5fa;
 }
 
 .hero p {
@@ -258,7 +262,7 @@ main.app-container {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background-color: #eef2ff;
+  background-color: #dbeafe;
   color: var(--primary);
   font-weight: 700;
   display: flex;

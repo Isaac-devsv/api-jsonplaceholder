@@ -5,7 +5,7 @@ const Navbar = () => {
     <nav className="app-nav">
       <div className="app-container nav-content">
         <Link to="/" className="brand">
-          Post<span>Hub</span>
+          Post.<span>Io</span>
         </Link>
 
         <div className="links">

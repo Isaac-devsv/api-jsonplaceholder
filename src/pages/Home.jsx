@@ -23,7 +23,7 @@ const Home = () => {
     <>
       <section className="hero">
         <span className="hero-tag">React + JSONPlaceholder</span>
-        <h1>Bienvenido a PostHub</h1>
+        <h1>Bienvenido a Post.<span>Io</span></h1>
         <p>
           Una aplicación para ver usuarios y administrar publicaciones consumiendo
           la API pública de JSONPlaceholder.

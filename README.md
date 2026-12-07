@@ -1,4 +1,4 @@
-# PostHub - API JSONPlaceholder con React
+# Post.Io - API JSONPlaceholder con React
 
 Aplicación web hecha con **React + Vite** que consume la API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com). Actividad individual del módulo de React en Kodigo.
 
