@@ -17,7 +17,9 @@ async function request(endpoint, options = {}) {
   }
 
   if (!response.ok) {
-    throw new Error(`Error HTTP ${response.status}: no se pudo completar la petición`)
+    const error = new Error(`Error HTTP ${response.status}: no se pudo completar la petición`)
+    error.status = response.status
+    throw error
   }
 
   return response.json()
