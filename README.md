@@ -1,16 +1,62 @@
-# React + Vite
+# PostHub - API JSONPlaceholder con React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web hecha con **React + Vite** que consume la API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com). Actividad individual del módulo de React en Kodigo.
 
-Currently, two official plugins are available:
+🔗 **Demo:** https://isaac-devsv.github.io/api-jsonplaceholder/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Vistas
 
-## React Compiler
+- **Inicio:** presentación de la app con enlaces a Usuarios y Publicaciones.
+- **Usuarios:** consume `GET /users` y muestra nombre, correo y empresa. Cada usuario tiene un botón para ver sus publicaciones.
+- **Publicaciones:** consume `GET /posts`. Permite crear (`POST`), editar (`PUT`) y eliminar (`DELETE`) publicaciones. Tiene filtro por usuario, buscador por título y paginación.
+- **Detalle por usuario:** muestra los datos del usuario y sus publicaciones (`GET /posts?userId=`). Si no tiene publicaciones o el usuario no existe muestra un mensaje.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Validaciones y mensajes
 
-## Expanding the Oxlint configuration
+- El formulario no deja enviar campos vacíos (ni con solo espacios).
+- El título necesita mínimo 5 caracteres y el contenido mínimo 10.
+- Mensajes cuando se crea, edita o elimina una publicación.
+- Mensaje cuando no hay datos disponibles, cuando algo está cargando y cuando falla la API (con botón de reintentar).
+- Antes de eliminar se pide confirmación.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+> JSONPlaceholder es una API de prueba: responde a POST, PUT y DELETE pero no guarda los cambios. Por eso la app actualiza el estado con la respuesta y los cambios se pierden al recargar.
+
+## Tecnologías
+
+- React 19 (useState, useEffect, useCallback)
+- React Router (HashRouter, rutas dinámicas con `useParams`)
+- Fetch API
+- Bootstrap 5
+- GitHub Pages
+
+## Estructura
+
+```
+src/
+├── components/
+│   ├── common/      # Loading, ErrorAlert, MessageAlert, EmptyMessage
+│   ├── Navbar.jsx, Footer.jsx
+│   ├── UserCard.jsx, PostCard.jsx
+│   ├── PostForm.jsx, ConfirmModal.jsx, Pagination.jsx
+├── pages/           # Home, Users, UserDetail, Posts, NotFound
+├── services/api.js  # funciones para consumir la API
+├── App.jsx          # rutas
+└── main.jsx
+```
+
+## Cómo correrlo
+
+```bash
+npm install
+npm run dev
+```
+
+Para publicar en GitHub Pages:
+
+```bash
+npm run deploy
+```
+
+---
+
+Hecho por **Marcos Isaac Flores Cruz**
